@@ -67,7 +67,6 @@ Für Vercel-Zugriff zusätzlich `npx vercel login` und `npx vercel link --projec
 | `NEXT_PUBLIC_SANITY_DATASET` | ✅ gesetzt (`production`) |
 | `SANITY_API_TOKEN` | ✅ gesetzt — **nur Leserechte** (Robot „Claude", Access Manager) |
 | `STRIPE_SECRET_KEY` · `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` · `STRIPE_WEBHOOK_SECRET` | ⬜ Issue #13 |
-| `RESEND_API_KEY` | ⬜ ohne den verschickt das Kontaktformular nichts |
 | `MAILCHIMP_API_KEY` · `MAILCHIMP_AUDIENCE_ID` | ⬜ Issue #17 |
 | `INSTAGRAM_ACCESS_TOKEN` | ⬜ Code steht, Token fehlt — siehe „Instagram" unten |
 | `INSTAGRAM_USER_ID` | optional, nur bei Facebook-Login-Token |

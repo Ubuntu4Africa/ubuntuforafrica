@@ -1,80 +1,16 @@
 'use client'
 
-// This file replaces the original page.tsx content.
-// It must be saved on the server as:
-//   src/app/[locale]/kontakt/_ClientPage.tsx
-// The new server page.tsx (seo_kontakt_page.tsx) imports and renders this.
-
-import { useState } from 'react'
 import { useLocale } from 'next-intl'
 import {
   CONTACT_EMAIL,
-  CONTACT_ROUTING,
   RECEIPT_EMAIL,
   VOLUNTEER_EMAIL,
-  isContactCategory,
   mailto,
 } from '@/lib/site-config'
-
-type Status = 'idle' | 'loading' | 'success' | 'error'
 
 export default function KontaktClientPage() {
   const locale = useLocale()
   const t = (de: string, en: string) => locale === 'en' ? en : de
-
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  })
-  const [status, setStatus] = useState<Status>('idle')
-  const [errorMsg, setErrorMsg] = useState('')
-
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
-  }
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    setStatus('loading')
-    setErrorMsg('')
-
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      })
-
-      if (!res.ok) {
-        const data = await res.json() as { error?: string }
-        throw new Error(data.error ?? 'Unknown error')
-      }
-
-      setStatus('success')
-    } catch (err) {
-      console.error(err)
-      setErrorMsg(
-        t(
-          'Deine Nachricht konnte nicht gesendet werden. Bitte versuche es später erneut.',
-          'Your message could not be sent. Please try again later.'
-        )
-      )
-      setStatus('error')
-    }
-  }
-
-  // Kategorien und Empfänger kommen aus derselben Tabelle wie in /api/contact.
-  const subjectOptions = Object.entries(CONTACT_ROUTING).map(([value, route]) => ({
-    value,
-    label: locale === 'en' ? route.label_en : route.label_de,
-    email: route.email,
-  }))
-
-  const selectedRoute = isContactCategory(formData.subject)
-    ? CONTACT_ROUTING[formData.subject]
-    : null
 
   return (
     <>
@@ -95,8 +31,8 @@ export default function KontaktClientPage() {
 
       <section className="py-20 bg-gray-50">
         <div className="mx-auto max-w-4xl px-6 space-y-12">
-          {/* Erst die direkten Adressen, dann das Formular: wer eine Adresse
-              sucht, soll nicht am Formular vorbeiscrollen muessen. */}
+          {/* Kein Formular: Anfragen kommen direkt per Mail, damit sie
+              im Postfach auffallen (Wunsch des Vereins, Dez. 2026). */}
           <div>
             <p className="text-[#11aed1] text-sm font-semibold uppercase tracking-widest mb-4">
               {t('Direkt erreichen', 'Direct contact')}
@@ -155,126 +91,6 @@ export default function KontaktClientPage() {
                 </div>
               ))}
             </div>
-          </div>
-          <div className="bg-white rounded-2xl p-10 shadow-sm">
-            <h2 className="text-2xl font-bold text-[#212529] mb-8">
-              {t('Nachricht senden', 'Send a message')}
-            </h2>
-            {status === 'success' ? (
-              <div className="text-center py-12">
-                <div className="w-16 h-16 rounded-full bg-[#11aed1]/10 flex items-center justify-center mx-auto mb-6 text-3xl">
-                  ✅
-                </div>
-                <h3 className="text-xl font-bold text-[#212529] mb-2">{t('Vielen Dank!', 'Thank you!')}</h3>
-                <p className="text-gray-600">
-                  {t(
-                    'Deine Nachricht wurde gesendet. Wir melden uns so schnell wie möglich bei dir.',
-                    'Your message has been sent. We will get back to you as soon as possible.'
-                  )}
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-semibold text-[#212529] mb-2">
-                      {t('Name', 'Name')} *
-                    </label>
-                    <input
-                      id="name"
-                      name="name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      disabled={status === 'loading'}
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-[#212529] focus:border-[#11aed1] focus:outline-none focus:ring-2 focus:ring-[#11aed1]/20 transition-all disabled:opacity-60"
-                      placeholder={t('Dein Name', 'Your name')}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-semibold text-[#212529] mb-2">
-                      {t('E-Mail', 'Email')} *
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      disabled={status === 'loading'}
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-[#212529] focus:border-[#11aed1] focus:outline-none focus:ring-2 focus:ring-[#11aed1]/20 transition-all disabled:opacity-60"
-                      placeholder="your@email.com"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="subject" className="block text-sm font-semibold text-[#212529] mb-2">
-                    {t('Thema', 'Topic')} *
-                  </label>
-                  <select
-                    id="subject"
-                    name="subject"
-                    required
-                    value={formData.subject}
-                    onChange={handleChange}
-                    disabled={status === 'loading'}
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-[#212529] focus:border-[#11aed1] focus:outline-none focus:ring-2 focus:ring-[#11aed1]/20 transition-all bg-white disabled:opacity-60"
-                  >
-                    <option value="">{t('Bitte wählen...', 'Please select...')}</option>
-                    {subjectOptions.map((opt) => (
-                      <option key={opt.value} value={opt.value}>{opt.label}</option>
-                    ))}
-                  </select>
-                  <p className="mt-2 text-xs text-gray-500">
-                    {selectedRoute
-                      ? <>
-                          {t('Deine Nachricht geht direkt an ', 'Your message goes directly to ')}
-                          <span className="font-semibold text-[#212529]">{selectedRoute.email}</span>
-                        </>
-                      : t(
-                          'Je nach Thema landet deine Nachricht direkt bei der richtigen Ansprechperson.',
-                          'Depending on the topic your message goes straight to the right person.'
-                        )}
-                  </p>
-                </div>
-                <div>
-                  <label htmlFor="message" className="block text-sm font-semibold text-[#212529] mb-2">
-                    {t('Nachricht', 'Message')} *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={6}
-                    value={formData.message}
-                    onChange={handleChange}
-                    disabled={status === 'loading'}
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-[#212529] focus:border-[#11aed1] focus:outline-none focus:ring-2 focus:ring-[#11aed1]/20 transition-all resize-none disabled:opacity-60"
-                    placeholder={t('Deine Nachricht...', 'Your message...')}
-                  />
-                </div>
-                {status === 'error' && (
-                  <p className="text-red-600 text-sm rounded-lg bg-red-50 px-4 py-3">{errorMsg}</p>
-                )}
-                <button
-                  type="submit"
-                  disabled={status === 'loading'}
-                  className="w-full rounded-full bg-[#11aed1] py-4 font-semibold text-white hover:bg-[#0e8fb5] transition-colors shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {status === 'loading'
-                    ? t('Wird gesendet...', 'Sending...')
-                    : t('Nachricht senden', 'Send message')}
-                </button>
-                <p className="text-xs text-gray-400 text-center">
-                  {t(
-                    'Mit dem Absenden stimmst du unserer Datenschutzerklärung zu.',
-                    'By submitting you agree to our privacy policy.'
-                  )}
-                </p>
-              </form>
-            )}
           </div>
         </div>
       </section>

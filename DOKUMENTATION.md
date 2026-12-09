@@ -91,7 +91,6 @@ ubuntu-for-africa/
 │   │   │       ├── page.tsx              ← Blog-Übersicht
 │   │   │       └── [slug]/page.tsx       ← Blog-Einzelartikel
 │   │   ├── api/
-│   │   │   ├── contact/route.ts          ← POST Kontaktformular → Resend
 │   │   │   ├── donate/route.ts           ← POST Stripe Checkout Session
 │   │   │   ├── newsletter/route.ts       ← POST Mailchimp Anmeldung
 │   │   │   └── webhook/stripe/route.ts   ← POST Stripe Webhook
@@ -217,16 +216,9 @@ Jede Projektkarte zeigt: Titel, Beschreibung, Detailliste, Bild (falls vorhanden
 ### 4.6 Kontakt (`/[locale]/kontakt`)
 
 **Datei:** `src/app/[locale]/kontakt/page.tsx` + `_ClientPage.tsx`
-**Typ:** Server Component (Metadata) + Client Component (Formular)
+**Typ:** Server Component (Metadata) + Client Component (Kontaktdaten)
 
-**Formularfelder:** Name, E-Mail, Betreff (Dropdown), Nachricht
-**Betreff-Optionen:** Freiwilligenprogramm, Spenden, Patenschaft, Presse & Kooperationen, Sonstiges
-
-**Submit-Flow:**
-1. `POST /api/contact` mit JSON-Body
-2. Loading-State während der Anfrage (Inputs disabled)
-3. Success → Dankeschön-Anzeige
-4. Error → rote Fehlermeldung unterhalb des Formulars
+**Kein Kontaktformular** (seit Dez. 2026 auf Wunsch des Vereins entfernt): Anfragen kommen direkt per Mail, damit sie im Postfach auffallen. Die Seite zeigt nur die drei Adressen als `mailto:`-Links.
 
 **Kontaktinfo-Sektion:** E-Mail, Projektstandort, Vereinssitz, FAQ
 
@@ -286,37 +278,9 @@ Lädt Artikel via `postBySlugQuery`. Rendert Body via `@portabletext/react`.
 
 Alle Routen liegen unter `src/app/api/`.
 
-### 5.1 `POST /api/contact`
+### 5.1 ~~`POST /api/contact`~~
 
-**Datei:** `src/app/api/contact/route.ts`
-**Zweck:** Kontaktformular-Nachrichten per E-Mail versenden
-
-**Request Body:**
-```json
-{
-  "name": "Max Mustermann",
-  "email": "max@example.com",
-  "subject": "freiwillig",
-  "message": "Ich interessiere mich für das Freiwilligenprogramm..."
-}
-```
-
-**Validierung (zod):**
-- `name`: min 2, max 100 Zeichen
-- `email`: gültiges E-Mail-Format
-- `subject`: einer der Dropdown-Werte
-- `message`: min 10, max 5000 Zeichen
-
-**Verhalten:**
-- Mit `RESEND_API_KEY`: Sendet HTML-E-Mail an `CONTACT_EMAIL` (Standard: `pauline.schmiel@gmail.com`) mit `Reply-To: absender`
-- Ohne Key: Loggt ins Terminal, gibt `{"ok":true}` zurück (Dev-Modus)
-
-**Responses:**
-| Status | Body | Bedeutung |
-|--------|------|-----------|
-| 200 | `{"ok":true}` | Erfolgreich |
-| 422 | `{"error":"Validation failed","details":{...}}` | Validierungsfehler |
-| 500 | `{"error":"Email could not be sent"}` | Resend-Fehler |
+Entfernt im Dez. 2026 zusammen mit dem Kontaktformular, ebenso das Paket `resend` und `RESEND_API_KEY`.
 
 ### 5.2 `POST /api/donate`
 
@@ -627,16 +591,12 @@ STRIPE_SECRET_KEY=sk_live_...      # Stripe Dashboard → Entwickler → API-Sch
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_live_...
 STRIPE_WEBHOOK_SECRET=whsec_...    # Nach Webhook-Einrichtung in Stripe
 
-# E-Mail (noch einzutragen)
-RESEND_API_KEY=re_...              # resend.com → API Keys
-
 # Newsletter (noch einzutragen)
 MAILCHIMP_API_KEY=...              # Mailchimp → Profil → Extras → API-Schlüssel
 MAILCHIMP_AUDIENCE_ID=...          # Mailchimp → Zielgruppen → ID der Liste
 
 # Optional
 INSTAGRAM_ACCESS_TOKEN=...         # Für Instagram-Feed Integration (Task #9)
-CONTACT_EMAIL=pauline.schmiel@gmail.com  # Standard-Empfänger Kontaktformular
 
 # Deployment
 NEXT_PUBLIC_BASE_URL=http://192.168.178.166:3000  # Dev; auf Vercel: https://ubuntuforafrica.com
@@ -777,7 +737,7 @@ Stand: Mai 2026 | Vikunja Projekt-ID: 11
 | #6 | Zweisprachigkeit DE/EN mit next-intl |
 | #7 | Homepage (Hero, Impact, Projekte, Spenden-CTA) |
 | #8 | Stripe Spenden-Integration (Checkout + Webhook Route) |
-| #10 | Kontaktformular (mit echter API-Anbindung via Resend) |
+| #10 | Kontaktformular (mit echter API-Anbindung via Resend) – Dez. 2026 wieder entfernt, nur noch Mail-Links |
 | #11 | Newsletter-API (Mailchimp Double-Opt-In Route) |
 | #12 | Projektseiten & Team-Seiten |
 | #13 | Blog-Seiten (Übersicht + Einzelartikel) |
@@ -816,7 +776,6 @@ Stand: Mai 2026 | Vikunja Projekt-ID: 11
 1. **Impressum vervollständigen** – Vereinsadresse + Registernummer eintragen
 2. **API-Keys** in Vercel Environment Variables:
    - `STRIPE_SECRET_KEY` + `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (warten auf neue Kontodaten)
-   - `RESEND_API_KEY` (resend.com)
    - `MAILCHIMP_API_KEY` + `MAILCHIMP_AUDIENCE_ID`
 3. **Stripe Webhook** einrichten: `https://ubuntuforafrica.com/api/webhook/stripe`
 4. **Sanity CORS** erweitern: `ubuntuforafrica.com` + `*.vercel.app` unter sanity.io/manage → API → CORS

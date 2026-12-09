@@ -71,25 +71,16 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
             </p>
           </div>
 
-          {/* 3. Kontaktformular */}
+          {/* 3. Kontakt per E-Mail */}
           <div>
             <h2 className="text-2xl font-bold text-[#212529] mb-4">
-              {t('3. Kontaktformular', '3. Contact Form')}
+              {t('3. Kontakt per E-Mail', '3. Contact by email')}
             </h2>
             <p>
               {t(
-                'Wenn du uns über das Kontaktformular eine Nachricht sendest, verarbeiten wir folgende Daten: Name, E-Mail-Adresse, Betreff und Nachrichteninhalt. Diese Daten werden ausschließlich zur Bearbeitung deiner Anfrage verwendet und anschließend gelöscht.',
-                'When you send us a message via the contact form, we process the following data: name, email address, subject and message content. This data is used exclusively to process your enquiry and is then deleted.'
+                'Wenn du uns per E-Mail schreibst, verarbeiten wir die Angaben aus deiner Nachricht (in der Regel Name, E-Mail-Adresse und Inhalt) ausschließlich, um deine Anfrage zu bearbeiten. Danach werden sie gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten bestehen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Anfragenbearbeitung) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung).',
+                'When you email us, we process the information in your message (usually name, email address and content) solely to handle your enquiry. It is deleted afterwards unless statutory retention obligations apply. Legal basis: Art. 6(1)(b) GDPR (processing of enquiries) or Art. 6(1)(f) GDPR (legitimate interest in responding).'
               )}
-            </p>
-            <p className="mt-3">
-              {t(
-                'Für den E-Mail-Versand nutzen wir Resend (Resend Inc., USA). Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung/Anfragenbearbeitung). Mehr: ',
-                'We use Resend (Resend Inc., USA) for email delivery. Legal basis: Art. 6(1)(b) GDPR (pre-contractual measures/processing of enquiries). More: '
-              )}
-              <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#11aed1] hover:underline">
-                resend.com/legal/privacy-policy
-              </a>
             </p>
           </div>
 
