@@ -72,7 +72,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     { src: '/images/fotos/galerie-mahlzeit.jpg', alt: t('Warme Mahlzeiten, vorbereitet fuer die Kinder der Aftercare', 'Warm meals prepared for the children in the aftercare') },
     { src: '/images/fotos/galerie-yoga.jpg',     alt: t('Kinder bei einer Bewegungseinheit auf Matten im Freien', 'Children during an outdoor exercise session on mats') },
     { src: '/images/fotos/galerie-reifen.jpg',   alt: t('Kind spielt mit einem Reifen auf dem Schulhof', 'Child playing with a hoop in the school yard') },
-    { src: '/images/fotos/galerie-strand.jpg',   alt: t('Kinder bauen eine Sandburg am Strand von Hout Bay', 'Children building a sandcastle on the beach in Hout Bay') },
+    { src: '/images/fotos/galerie-duenen.jpg',   alt: t('Kinder spielen lachend in den Sanddünen', 'Children laughing and playing in the sand dunes') },
     { src: '/images/fotos/galerie-baum.jpg',     alt: t('Kinder beim Ausflug unter einem grossen Baum', 'Children on an excursion under a large tree') },
     { src: '/images/fotos/galerie-hafen.jpg',    alt: t('Gruppe der Ubuntu Kids am Hafen von Hout Bay', 'Group of Ubuntu Kids at the harbour in Hout Bay') },
     { src: '/images/fotos/galerie-reifen-hof.jpg',   alt: t('Kinder spielen mit Reifen auf dem Hof', 'Children playing with hoops in the yard') },
@@ -163,10 +163,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <Photo
-              src="/images/fotos/team-vor-ort.jpg"
+              src="/images/fotos/kinder-in-tracht.jpg"
               alt={t(
-                'Kinder im Klassenraum der Hout Bay Primary School',
-                'Children in the classroom at Hout Bay Primary School'
+                'Mädchen der Ubuntu Kids in bunten Röcken und mit Gesichtsbemalung',
+                'Girls from the Ubuntu Kids in colourful skirts with face paint'
               )}
             />
             <div>
