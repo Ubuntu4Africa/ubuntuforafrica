@@ -34,9 +34,9 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 shrink-0">
             <Image
-              src="/images/Ubuntu_Logo.png"
+              src="/images/ubuntu-logo.png"
               alt="Ubuntu for Africa Logo"
-              width={40}
+              width={91}
               height={40}
               className="h-10 w-auto"
             />

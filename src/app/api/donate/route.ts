@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
               locale === 'en'
                 ? 'Your donation supports children and young people in Imizamo Yethu, Hout Bay, Cape Town.'
                 : 'Deine Spende unterstützt Kinder und Jugendliche in Imizamo Yethu, Hout Bay, Kapstadt.',
-            images: [`${BASE_URL}/ubuntu-logo.png`],
+            images: [`${BASE_URL}/images/Ubuntu_Logo.png`],
           },
           unit_amount: amount,
         },

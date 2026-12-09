@@ -19,9 +19,9 @@ export default function Footer() {
               <Image
                 src="/images/Ubuntu_Logo.png"
                 alt="Ubuntu for Africa"
-                width={48}
+                width={109}
                 height={48}
-                className="h-12 w-auto"
+                className="h-12 w-auto rounded"
               />
               <div>
                 <p className="font-bold text-white text-lg leading-tight">Ubuntu for Africa</p>
